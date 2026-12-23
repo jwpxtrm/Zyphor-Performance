@@ -119,3 +119,54 @@ Para desarrollar y compilar el proyecto:
 Clona el repositorio e instala las dependencias:
 
 ```powershell
+npm install
+```
+
+Ejecuta la aplicación en desarrollo:
+
+```powershell
+npm run dev
+```
+
+Inicia únicamente la interfaz:
+
+```powershell
+npm run dev:ui
+```
+
+Genera la compilación:
+
+```powershell
+npm run build
+```
+
+Ejecuta las pruebas de Rust:
+
+```powershell
+cd src-tauri
+cargo test
+```
+
+## Desarrollo y actualizaciones
+
+Las versiones oficiales se publicarán mediante GitHub Releases.
+
+Cada lanzamiento podrá incluir las novedades, correcciones y cambios incorporados a Zyphor Performance.
+
+## Créditos y licencia
+
+Zyphor Performance utiliza como base el proyecto [Bear Performance](https://github.com/Saayk/bear-performance).
+
+Se conservan los avisos de autoría y las condiciones de la licencia MIT correspondientes al proyecto original.
+
+Consulta el archivo `LICENSE` para conocer los términos completos.
+
+---
+
+<p align="center">
+  <strong>ZYPHOR PERFORMANCE</strong>
+  <br>
+  <sub>Unleash Your Performance.</sub>
+  <br><br>
+  Developed by Zyphor.
+</p>
