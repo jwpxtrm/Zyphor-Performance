@@ -1,0 +1,23 @@
+name: Build Windows
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: cargo test --lib
+        working-directory: src-tauri
+      - run: npx tauri build
+      - shell: pwsh
+        run: |
+          New-Item -ItemType Directory out
+          Copy-Item src-tauri/target/release/ZyphorPerformance.exe out/
+          Copy-Item (Get-ChildItem src-tauri/target/release/bundle/nsis/*-setup.exe)[0] out/ZyphorPerformance-Setup.exe
+      - uses: actions/upload-artifact@v4
+        with: { name: ZyphorPerformance, path: out/ }
